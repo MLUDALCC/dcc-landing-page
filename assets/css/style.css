@@ -1813,14 +1813,13 @@ button.cal-day:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0
 /* Multi-paragraph performance descriptions */
 .program-card .body-text + .body-text { margin-top: .9rem; }
 
-/* Brand block: the navy stacked wordmark, used sparingly as a brand moment
-   (thank-you pages, 404, Family Portal sign-in). Tall lockup on wider
-   screens; a shorter wide version on phones, as on the Contact page. */
-.brand-block { display: flex; justify-content: center; }
-.brand-block img { display: block; border-radius: 4px; }
-.brand-block .brand-block__tall { width: clamp(140px, 18vw, 190px); height: auto; }
-.brand-block .brand-block__wide { display: none; }
-@media (max-width: 640px) {
-  .brand-block .brand-block__tall { display: none; }
-  .brand-block .brand-block__wide { display: block; width: min(100%, 320px); height: auto; }
+/* Hero with logo (opt-in: add "page-hero--logo" to a .page-hero). The text
+   stays on the left as usual; the navy stacked wordmark sits to the right,
+   centred against the title block. It is hidden on narrow screens, where the
+   header already carries the wordmark and the text needs the width. */
+.page-hero--logo .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.page-hero__logo img { display: block; width: clamp(130px, 14vw, 170px); height: auto; border-radius: 4px; }
+@media (max-width: 760px) {
+  .page-hero--logo .container { display: block; }
+  .page-hero__logo { display: none; }
 }
