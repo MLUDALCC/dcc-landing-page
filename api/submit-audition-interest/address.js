@@ -92,6 +92,38 @@ async function lookupZip(zip, fetchImpl) {
   }
 }
 
+// Normalizes a street line so "123 North Main Street" and "123 N MAIN ST"
+// compare equal (Census returns its own abbreviated form).
+const STREET_WORDS = {
+  street: "st", avenue: "ave", road: "rd", drive: "dr", lane: "ln", boulevard: "blvd", court: "ct",
+  circle: "cir", place: "pl", terrace: "ter", trail: "trl", parkway: "pkwy", highway: "hwy",
+  square: "sq", way: "way", north: "n", south: "s", east: "e", west: "w",
+  northeast: "ne", northwest: "nw", southeast: "se", southwest: "sw",
+};
+function normStreet(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(function (w) { return STREET_WORDS[w] || w; })
+    .join(" ");
+}
+
+// Same street number and name; the last word (the suffix) may be spelled
+// differently from Census's form ("expressway" vs "expy"), but a different
+// number of words ("main st rd" vs "main st") is a different street.
+function sameStreet(x, y) {
+  const a = x.split(" "), b = y.split(" ");
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === b[i]) continue;
+    if (i === a.length - 1 && a[i].slice(0, 2) === b[i].slice(0, 2)) continue;
+    return false;
+  }
+  return true;
+}
+
 // Looks the street up in the US Census Geocoder (free, no key). Returns
 //   { found: true } | { found: false } | null (service unavailable or unclear)
 async function lookupStreet(a, fetchImpl) {
@@ -109,7 +141,17 @@ async function lookupStreet(a, fetchImpl) {
     const data = await res.json();
     const matches = data && data.result && data.result.addressMatches;
     if (!Array.isArray(matches)) return null;
-    return { found: matches.length > 0 };
+    // The geocoder is fuzzy, so only count a match that agrees with what was
+    // typed: same ZIP, and the same street number and name once abbreviations
+    // are normalized ("Main Street Road" does not match "Main St").
+    const wantedStreet = normStreet(a.street1);
+    const good = matches.some(function (m) {
+      const comp = m.addressComponents || {};
+      if (comp.zip && String(comp.zip).slice(0, 5) !== String(a.zip).slice(0, 5)) return false;
+      const matched = String(m.matchedAddress || "").split(",")[0];
+      return !matched || sameStreet(normStreet(matched), wantedStreet);
+    });
+    return { found: good };
   } catch (e) {
     return null;
   } finally {
@@ -173,4 +215,4 @@ async function checkAddress(a, label, opts) {
   return { ok: true };
 }
 
-module.exports = { STATES, zipMatchesState, normCity, lookupZip, lookupStreet, checkAddress };
+module.exports = { normStreet, STATES, zipMatchesState, normCity, lookupZip, lookupStreet, checkAddress };
