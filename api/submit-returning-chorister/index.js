@@ -12,7 +12,8 @@ const { checkAddress } = require("../submit-audition-interest/address");
 const SEASON = "2027/28";
 const SHEET_TAB_NAME = process.env.GOOGLE_SHEETS_RETURNING_TAB_NAME || "Returning Choristers";
 const ALLOWED_CHOIRS = ["Training Choir", "Symphonic Voices", "Mixed Ensemble"];
-const ALLOWED_PLANS = ["Return to current choir", "Audition for Symphonic Voices", "Audition for Mixed Ensemble", "Not returning", "Not sure yet"];
+const ALLOWED_PLANS = ["Returning", "Not returning", "Not sure yet"];
+const ALLOWED_AUDITION_CHOIRS = ["Symphonic Voices", "Mixed Ensemble"];
 const ALLOWED_GENDERS = ["Female", "Male", "Other"];
 const ALLOWED_GRADES = ["4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"];
 const MAX_LEN = 500;
@@ -68,6 +69,8 @@ module.exports = async function (context, req) {
   const currentChoir = clean(body.currentChoir);
   const plan = clean(body.plan);
   const notes = clean(body.notes);
+  const auditionIntent = clean(body.auditionIntent);
+  const auditionChoir = clean(body.auditionChoir);
   const studentStreet1 = clean(body.studentStreet1);
   const studentStreet2 = clean(body.studentStreet2);
   const studentCity = clean(body.studentCity);
@@ -122,6 +125,25 @@ module.exports = async function (context, req) {
     return;
   }
   const short = plan === "Not returning" || plan === "Not sure yet";
+  // Returning families say whether the chorister will audition, and for which choir.
+  let willAudition = "";
+  let auditionFor = "";
+  if (plan === "Returning") {
+    if (auditionIntent !== "Yes" && auditionIntent !== "No") {
+      context.res.status = 400;
+      context.res.body = { error: "Please tell us whether your chorister intends to audition." };
+      return;
+    }
+    willAudition = auditionIntent;
+    if (auditionIntent === "Yes") {
+      if (ALLOWED_AUDITION_CHOIRS.indexOf(auditionChoir) === -1 || auditionChoir === currentChoir) {
+        context.res.status = 400;
+        context.res.body = { error: "Please choose the choir your chorister would like to audition for." };
+        return;
+      }
+      auditionFor = auditionChoir;
+    }
+  }
   if (!short) {
     if (
       !studentEmail || !gender || !grade || !age ||
@@ -231,6 +253,9 @@ module.exports = async function (context, req) {
         schoolOther,
         currentGrade,
         raceEthnicity,
+        // Added after the original columns so existing columns keep their positions.
+        willAudition,
+        auditionFor,
       ],
       clientEmail,
       privateKey

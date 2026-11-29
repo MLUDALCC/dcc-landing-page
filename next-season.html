@@ -211,20 +211,7 @@
         <p class="body-text mt-lg">Please complete the form below for each chorister to tell us whether they plan to return next season, confirm your family&rsquo;s details, and let us know if they would like to audition for Symphonic Voices or Mixed Ensemble. Choristers who plan to stay in their current choir do not need to audition again. Foundation and corporate support is essential to keeping the DCC&rsquo;s program going, and donors and funders want to know about the diverse community we serve. We would appreciate your help with the school and demographic questions so we can tell that story. The demographic questions are optional.</p>
       </div>
 
-      <dl class="program-facts">
-        <div>
-          <dt>Season</dt>
-          <dd>2027/28</dd>
-        </div>
-        <div>
-          <dt>Who Should Complete It</dt>
-          <dd>Families of current DCC choristers</dd>
-        </div>
-        <div>
-          <dt>Auditions</dt>
-          <dd>Needed only to move to Symphonic Voices or Mixed Ensemble</dd>
-        </div>
-      </dl>
+      <p class="body-text">Auditions are only required for choristers looking to move up to Symphonic Voices or Mixed Ensemble.</p>
 
       <div class="btn-row mt-lg">
         <button type="button" class="btn btn--accent js-open-audition-modal">Returning Chorister Form</button>
@@ -286,15 +273,25 @@
           </fieldset>
 
           <h3 class="audition-form__group">Plans for 2027/28</h3>
-          <p class="audition-form__note">Choristers who plan to stay in their current choir do not need to audition again. If your chorister would like to move up, choose the audition option below and we will send audition details.</p>
+          <p class="audition-form__note">Choristers who plan to stay in their current choir do not need to audition again.</p>
           <fieldset class="pledge-cadence-fieldset" id="ret-plan-fieldset">
             <legend>Which best describes your plans for next season?<span class="req" aria-hidden="true"> *</span></legend>
-            <label class="donate-checkbox"><input type="radio" name="plan" value="Return to current choir"><span>We plan to return to the same choir (no audition needed)</span></label>
-            <label class="donate-checkbox" data-needs="Training Choir"><input type="radio" name="plan" value="Audition for Symphonic Voices"><span>We would like to audition for Symphonic Voices</span></label>
-            <label class="donate-checkbox" data-needs="Training Choir,Symphonic Voices"><input type="radio" name="plan" value="Audition for Mixed Ensemble"><span>We would like to audition for Mixed Ensemble</span></label>
+            <label class="donate-checkbox"><input type="radio" name="plan" value="Returning"><span>We plan to return</span></label>
             <label class="donate-checkbox"><input type="radio" name="plan" value="Not returning"><span>We will not be returning</span></label>
             <label class="donate-checkbox"><input type="radio" name="plan" value="Not sure yet"><span>We are not sure yet</span></label>
           </fieldset>
+          <div id="ret-audition-block" hidden>
+            <fieldset class="pledge-cadence-fieldset" id="ret-audition-fieldset">
+              <legend>Does your chorister intend to audition for Symphonic Voices or Mixed Ensemble?<span class="req" aria-hidden="true"> *</span></legend>
+              <label class="donate-checkbox"><input type="radio" name="auditionIntent" value="Yes"><span>Yes</span></label>
+              <label class="donate-checkbox"><input type="radio" name="auditionIntent" value="No"><span>No, we plan to stay in our current choir</span></label>
+            </fieldset>
+            <fieldset class="pledge-cadence-fieldset" id="ret-audition-choir-fieldset" hidden>
+              <legend>Which choir would your chorister like to audition for?<span class="req" aria-hidden="true"> *</span></legend>
+              <label class="donate-checkbox" data-choir="Symphonic Voices"><input type="radio" name="auditionChoir" value="Symphonic Voices"><span>Symphonic Voices</span></label>
+              <label class="donate-checkbox" data-choir="Mixed Ensemble"><input type="radio" name="auditionChoir" value="Mixed Ensemble"><span>Mixed Ensemble</span></label>
+            </fieldset>
+          </div>
           <div class="donate-field">
             <label for="ret-notes">Anything you would like us to know? (optional)</label>
             <input type="text" id="ret-notes" name="notes" maxlength="300">
@@ -927,26 +924,36 @@
       });
     })();
 
-    // Plan options depend on the current choir; short answers hide the detail sections.
+    // The audition questions appear only for returning families; short answers hide the detail sections.
     (function () {
       var details = document.getElementById("ret-details");
-      var planRadios = form.querySelectorAll('input[name="plan"]');
-      function currentChoir() { var c = form.querySelector('input[name="currentChoir"]:checked'); return c ? c.value : ""; }
+      var auditionBlock = document.getElementById("ret-audition-block");
+      var choirFieldset = document.getElementById("ret-audition-choir-fieldset");
+      function checked(name) { var c = form.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : ""; }
       function refresh() {
-        var choir = currentChoir();
-        Array.prototype.forEach.call(planRadios, function (r) {
-          var label = r.closest("label");
-          var needs = label.getAttribute("data-needs");
-          var ok = !needs || (choir && needs.split(",").indexOf(choir) !== -1);
-          label.hidden = !ok;
-          if (!ok && r.checked) r.checked = false;
+        var plan = checked("plan");
+        var returning = plan === "Returning";
+        auditionBlock.hidden = !returning;
+        if (!returning) {
+          Array.prototype.forEach.call(form.querySelectorAll('input[name="auditionIntent"], input[name="auditionChoir"]'), function (r) { r.checked = false; });
+        }
+        var wantsAudition = returning && checked("auditionIntent") === "Yes";
+        choirFieldset.hidden = !wantsAudition;
+        // A chorister can't audition for the choir they are already in.
+        var current = checked("currentChoir");
+        Array.prototype.forEach.call(choirFieldset.querySelectorAll("label[data-choir]"), function (label) {
+          var hide = !wantsAudition || label.getAttribute("data-choir") === current;
+          label.hidden = hide;
+          var r = label.querySelector("input");
+          if (hide && r.checked) r.checked = false;
         });
-        var p = form.querySelector('input[name="plan"]:checked');
-        var short = p && (p.value === "Not returning" || p.value === "Not sure yet");
-        details.hidden = !!short;
+        if (!wantsAudition) {
+          Array.prototype.forEach.call(form.querySelectorAll('input[name="auditionChoir"]'), function (r) { r.checked = false; });
+        }
+        details.hidden = plan === "Not returning" || plan === "Not sure yet";
       }
       form.addEventListener("change", function (e) {
-        if (e.target.name === "currentChoir" || e.target.name === "plan") refresh();
+        if (e.target.name === "currentChoir" || e.target.name === "plan" || e.target.name === "auditionIntent") refresh();
       });
       refresh();
     })();
@@ -986,6 +993,8 @@
         parent2Phone: phone("parent2Phone"),
         currentChoir: (form.querySelector('input[name="currentChoir"]:checked') || {}).value || "",
         plan: (form.querySelector('input[name="plan"]:checked') || {}).value || "",
+        auditionIntent: (form.querySelector('input[name="auditionIntent"]:checked') || {}).value || "",
+        auditionChoir: (form.querySelector('input[name="auditionChoir"]:checked') || {}).value || "",
         notes: val("notes"),
         raceEthnicity: Array.prototype.map.call(form.querySelectorAll('input[name="raceEthnicity"]:checked'), function (c) { return c.value; }).join("; "),
         schoolType: val("schoolType"),
@@ -1008,6 +1017,10 @@
           showError("Please fill in all required fields.");
           return;
         }
+      }
+      if (data.plan === "Returning") {
+        if (!data.auditionIntent) { showError("Please tell us whether your chorister intends to audition."); return; }
+        if (data.auditionIntent === "Yes" && !data.auditionChoir) { showError("Please choose the choir your chorister would like to audition for."); return; }
       }
       if (short) {
         // Details are not collected on the short path; make sure none are sent.
@@ -1089,7 +1102,7 @@
           if (t) {
             if (data.plan === "Not returning") t.innerHTML = "Thank you for letting us know, and for being part of the Dallas Children\u2019s Chorus. We wish your chorister all the best. If anything changes, reach out at <a href=\"mailto:chorus@dalcc.org\">chorus@dalcc.org</a>.";
             else if (data.plan === "Not sure yet") t.innerHTML = "Thank you. We\u2019ve noted that you\u2019re not sure yet, and we\u2019ll be in touch. You\u2019re welcome to submit this form again once you\u2019ve decided, or email <a href=\"mailto:chorus@dalcc.org\">chorus@dalcc.org</a>.";
-            else if (data.plan.indexOf("Audition") === 0) t.innerHTML = "Thank you. We\u2019ve noted your interest in auditioning and will send audition details soon. Questions? Email <a href=\"mailto:chorus@dalcc.org\">chorus@dalcc.org</a>.";
+            else if (data.auditionIntent === "Yes") t.innerHTML = "Thank you. We\u2019ve noted your interest in auditioning and will send audition details soon. Questions? Email <a href=\"mailto:chorus@dalcc.org\">chorus@dalcc.org</a>.";
           }
           successEl.scrollIntoView({ behavior: "smooth", block: "start" });
         })
