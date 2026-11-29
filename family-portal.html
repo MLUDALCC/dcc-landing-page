@@ -172,6 +172,9 @@
       <span class="eyebrow">For Current Families</span>
       <h1>Family Portal</h1>
       <p class="lede" id="portal-lede">Rehearsal schedules, concert logistics, and announcements for current DCC families &mdash; all in one place. Log in below with the email address on file and this season&rsquo;s family password.</p>
+      <div class="mt-sm" id="portal-logout-row" hidden>
+        <button type="button" class="btn btn--outline" id="family-logout">Log Out</button>
+      </div>
     </div>
   </section>
 
@@ -221,19 +224,6 @@
        placeholder announcement entries each season -- everything marked
        [Placeholder] needs real details before this goes live. -->
   <div id="portal-content" hidden>
-
-    <section class="section section--cream">
-      <div class="container container--narrow">
-        <div class="section-head" data-reveal>
-          <span class="eyebrow">Welcome</span>
-          <h2 id="portal-greeting">Welcome back!</h2>
-          <p class="body-text mt-lg">Here&rsquo;s what&rsquo;s coming up this season. Check back regularly for new announcements.</p>
-        </div>
-        <div class="text-center mt-lg">
-          <button type="button" class="btn btn--outline" id="family-logout">Log Out</button>
-        </div>
-      </div>
-    </section>
 
     <!-- ============================= SEASON SCHEDULE =============================
          Filled in by assets/js/family-calendar.js from the "Schedule" tab of the
@@ -408,7 +398,7 @@
   var loginError = document.getElementById("family-login-error");
   var loginSubmit = document.getElementById("family-login-submit");
   var logoutButton = document.getElementById("family-logout");
-  var greeting = document.getElementById("portal-greeting");
+  var logoutRow = document.getElementById("portal-logout-row");
   var lede = document.getElementById("portal-lede");
   // The intro under the page title invites visitors to log in; once they are
   // in, that sentence is dropped (and restored if they log out).
@@ -438,7 +428,7 @@
     loginGate.hidden = true;
     portalContent.hidden = false;
     lede.textContent = ledeLoggedIn;
-    greeting.textContent = familyName ? "Welcome back, " + familyName + "!" : "Welcome back!";
+    logoutRow.hidden = false;
     var session = getSession();
     if (session && session.token && window.DCCFamilyCalendar) {
       window.DCCFamilyCalendar.load(session.token, function () {
@@ -452,6 +442,7 @@
   function showLoginGate(message) {
     portalContent.hidden = true;
     loginGate.hidden = false;
+    logoutRow.hidden = true;
     lede.textContent = ledeLoggedOut;
     if (message) {
       loginError.textContent = message;
