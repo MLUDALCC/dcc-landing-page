@@ -7,7 +7,7 @@
   },
   "routes": [
     {
-      "route": "/returning-choristers.html",
+      "route": "/next-season.html",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow",
         "cache-control": "no-cache"

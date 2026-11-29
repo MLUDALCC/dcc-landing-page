@@ -1,4 +1,4 @@
-// Records a Returning Chorister Form submission (returning-choristers.html,
+// Records a Returning Chorister Form submission (next-season.html,
 // an unlisted page whose link is sent to current choristers).
 //
 // Same service account and spreadsheet as the Audition Interest form, written
