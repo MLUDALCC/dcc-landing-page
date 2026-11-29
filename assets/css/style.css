@@ -1812,3 +1812,15 @@ button.cal-day:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0
 
 /* Multi-paragraph performance descriptions */
 .program-card .body-text + .body-text { margin-top: .9rem; }
+
+/* Brand block: the navy stacked wordmark, used sparingly as a brand moment
+   (thank-you pages, 404, Family Portal sign-in). Tall lockup on wider
+   screens; a shorter wide version on phones, as on the Contact page. */
+.brand-block { display: flex; justify-content: center; }
+.brand-block img { display: block; border-radius: 4px; }
+.brand-block .brand-block__tall { width: clamp(140px, 18vw, 190px); height: auto; }
+.brand-block .brand-block__wide { display: none; }
+@media (max-width: 640px) {
+  .brand-block .brand-block__tall { display: none; }
+  .brand-block .brand-block__wide { display: block; width: min(100%, 320px); height: auto; }
+}
