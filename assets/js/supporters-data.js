@@ -9,7 +9,7 @@ window.DCC_SUPPORTERS = {
   founding: [
     "Anonymous (3)",
     "Central Market",
-    "Chew, Cindy Lin"
+    "Chew, Cindy & Alan"
   ],
   inaugural: []
 };
