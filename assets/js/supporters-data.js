@@ -7,9 +7,10 @@
    inaugural -- gifts received March 1, 2027 through the end of the 2027/28 season. */
 window.DCC_SUPPORTERS = {
   founding: [
-    "Anonymous (4)",
+    "Anonymous (3)",
     "Central Market",
-    {name: "Cindy & Alan Chew", sort: "Chew"}
+    {name: "Cindy & Alan Chew", sort: "Chew"},
+    {name: "Margot Perot and Family", sort: "Perot"}
   ],
   inaugural: []
 };
