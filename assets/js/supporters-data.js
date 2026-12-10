@@ -10,6 +10,7 @@ window.DCC_SUPPORTERS = {
     "Anonymous (3)",
     "Central Market",
     {name: "Cindy & Alan Chew", sort: "Chew"},
+    "Greenberg Traurig, LLP",
     {name: "Margot Perot and Family", sort: "Perot"}
   ],
   inaugural: []
