@@ -78,6 +78,7 @@
     },
     {
       group: "more-2026-27",
+      id: "foreigner-2026",
       videoId: "7Aa4BVeEmuE",
       title: "Symphonic Voices with Foreigner",
       meta: "August 28, 2026 · Symphonic Voices",

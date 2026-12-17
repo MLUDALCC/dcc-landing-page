@@ -128,7 +128,7 @@
         { src: "assets/img/symphonic-voices-foreigner-stage.jpg", alt: "Symphonic Voices choristers in blue DCC T-shirts standing on a raised stage platform beside the members of Foreigner during the August 28 performance at Fair Park’s Dos Equis Pavilion.", wide: true, width: 1800, height: 1011 },
         { src: "assets/img/symphonic-voices-foreigner.jpg", alt: "Symphonic Voices choristers in blue DCC T-shirts singing on stage at Fair Park’s Dos Equis Pavilion during the August 28 performance with Foreigner.", wide: true, width: 2000, height: 1125 }
       ],
-      pastCtas: [{ label: "Watch the Video", href: "media.html" }]
+      pastCtas: [{ label: "Watch the Video", href: "media.html#foreigner-2026" }]
     },
     {
       startDate: "2026-11-01",
@@ -406,6 +406,12 @@
         var a = el("a", "btn btn--outline");
         a.href = cta.href;
         a.appendChild(document.createTextNode(cta.label));
+        /* A button that points at one recording on the Media page plays it in a pop-up here. */
+        var rec = window.DCCMedia && cta.href.indexOf("media.html#") === 0 && window.DCCMedia.find(cta.href.split("#")[1]);
+        if (rec && rec.videoId) {
+          a.setAttribute("data-video-id", rec.videoId);
+          a.setAttribute("data-video-title", rec.title);
+        }
         if (!isPast) {
           // Ticket links leave the site: new tab, arrow icon, and a
           // screen-reader note, matching the other external buttons.

@@ -316,15 +316,20 @@
       if (item.videoId) {
         var embed = document.createElement("div");
         embed.className = "video-embed";
-        var iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(item.videoId) + "?rel=0";
-        iframe.title = "Video: " + item.title;
-        iframe.loading = "lazy";
-        iframe.setAttribute("frameborder", "0");
-        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-        iframe.setAttribute("allowfullscreen", "");
-        embed.appendChild(iframe);
+        if (window.DCCVideo) {
+          /* Thumbnail with a play button; opens the video in a pop-up on this page. */
+          embed.appendChild(window.DCCVideo.poster({ videoId: item.videoId, title: item.title }));
+        } else {
+          var iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(item.videoId) + "?rel=0";
+          iframe.title = "Video: " + item.title;
+          iframe.loading = "lazy";
+          iframe.setAttribute("frameborder", "0");
+          iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          iframe.setAttribute("allowfullscreen", "");
+          embed.appendChild(iframe);
+        }
         // Offset outline behind the video, same treatment as the Give page video.
         var frame = document.createElement("div");
         frame.className = "frame";
