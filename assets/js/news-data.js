@@ -27,43 +27,44 @@
           choir: "Training Choir",
           leads: "Brittany Haywood, conductor \u00b7 Ellie Lin, piano",
           pieces: [
-            ["We Can Dream", "PinkZebra"],
-            ["Little Bird", "Traditional, arr. Leo Wanenchak"],
-            ["Elijah Rock", "Traditional, arr. Roger Emerson"]
+            ["We Can Dream", "PinkZebra", "media.html#fall-2026-we-can-dream"],
+            ["Little Bird", "Traditional, arr. Leo Wanenchak", "media.html#fall-2026-little-bird"],
+            ["Elijah Rock", "Traditional, arr. Roger Emerson", "media.html#fall-2026-elijah-rock"]
           ]
         },
         {
           choir: "Symphonic Voices",
           leads: "Ellie Lin, conductor \u00b7 Brittany Haywood, piano \u00b7 Hyorim Han, violin \u00b7 Nan Zhang, cello \u00b7 Rob O\u2019Brien, percussion",
           pieces: [
-            ["By Night", "Elaine Hagenberg"],
-            ["Walking in the Air (from The Snowman)", "Howard Blake"],
-            ["Take Me Home, Country Roads", "John Denver, Bill Danoff, and Taffy Nivert, arr. Hans Grim"],
-            ["America the Beautiful", "Samuel Ward, arr. Jack Nobel White"]
+            ["By Night", "Elaine Hagenberg", "media.html#fall-2026-by-night"],
+            ["Walking in the Air (from The Snowman)", "Howard Blake", "media.html#fall-2026-walking-in-the-air"],
+            ["Take Me Home, Country Roads", "John Denver, Bill Danoff, and Taffy Nivert, arr. Hans Grim", "media.html#fall-2026-take-me-home-country-roads"],
+            ["America the Beautiful", "Samuel Ward, arr. Jack Nobel White", "media.html#fall-2026-america-the-beautiful"]
           ]
         },
         {
           choir: "Mixed Ensemble",
           leads: "Victor C. Johnson, conductor \u00b7 Cory Curvin, piano",
           pieces: [
-            ["Plaudite", "Victor C. Johnson"],
-            ["Viva!", "Wolfgang Amadeus Mozart, arr. Patrick M. Liebergen"],
-            ["Music of Life", "B.E. Boykin"],
-            ["Fire Dance", "Daniel Brinsmead"]
+            ["Plaudite", "Victor C. Johnson", "media.html#fall-2026-plaudite"],
+            ["Viva!", "Wolfgang Amadeus Mozart, arr. Patrick M. Liebergen", "media.html#fall-2026-viva"],
+            ["Music of Life", "B.E. Boykin", "media.html#fall-2026-music-of-life"],
+            ["Fire Dance", "Daniel Brinsmead", "media.html#fall-2026-fire-dance"]
           ]
         },
         {
           choir: "Combined Choirs",
           leads: "Ellie Lin, conductor \u00b7 Cory Curvin, piano \u00b7 Hyorim Han, violin \u00b7 Nan Zhang, cello \u00b7 Rob O\u2019Brien, percussion",
           pieces: [
-            ["One Voice", "Barry Manilow, arr. Mark Brymer"]
+            ["One Voice", "Barry Manilow, arr. Mark Brymer", "media.html#fall-2026-one-voice"]
           ]
         }
       ],
       images: [
         { src: "assets/img/dscc-fall-concert-flyer-singers.jpg", alt: "Flyer for the Dallas Symphony Children\u2019s Chorus Fall Concert, Sunday, November 1 at 7:30pm at the Morton H. Meyerson Symphony Center, with a photo of choristers singing. Tickets at dallassymphony.org." },
         { src: "assets/img/dscc-fall-concert-flyer-meyerson.jpg", alt: "Flyer for the Dallas Symphony Children\u2019s Chorus Fall Concert, Sunday, November 1 at 7:30pm at the Morton H. Meyerson Symphony Center, with a photo of the chorus on the Meyerson stage. Tickets at dallassymphony.org." }
-      ]
+      ],
+      ctas: [{ label: "Watch the Videos", href: "media.html#fall-2026", internal: true }]
     },
     {
       year: 2026,
@@ -231,7 +232,7 @@
       card.appendChild(wrap);
     }
 
-  /* Optional concert program ("program" = [{ choir, leads, pieces: [[title, credit], ...] }, ...]).
+  /* Optional concert program ("program" = [{ choir, leads, pieces: [[title, credit, optionalVideoLink], ...] }, ...]).
      Shown as a collapsed "View the program" section so the card stays short. */
   function programBlock(program) {
     if (!program || !program.length) return null;
@@ -263,6 +264,14 @@
           cr.className = "concert-program__credit";
           cr.textContent = pc[1];
           li.appendChild(cr);
+        }
+        if (pc[2]) {
+          var w = document.createElement("a");
+          w.className = "concert-program__watch";
+          w.textContent = "Watch the video";
+          w.href = pc[2];
+          w.setAttribute("aria-label", "Watch the video of " + pc[0]);
+          li.appendChild(w);
         }
         ul.appendChild(li);
       });

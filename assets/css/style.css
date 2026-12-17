@@ -977,15 +977,35 @@ body.nav-open { overflow: hidden; }
 .media-item__body p { margin-top: .6rem; color: var(--ink-600); font-size: 1.07rem; }
 
 /* Grouped recordings (a concert, then a sub-section per choir) */
-.media-group { scroll-margin-top: 120px; }
-.media-group + .media-group { margin-top: clamp(3.5rem, 7vw, 5.5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line-100); }
-.media-group__head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
-.media-group__meta { margin-top: .6rem; color: var(--stone-ink); font-size: 1.07rem; }
 .media-choir { margin: clamp(2rem, 4vw, 2.75rem) 0 .4rem; font-family: var(--font-sans); font-size: .88rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--stone-ink); }
-.media-group__head + .media-choir { margin-top: 0; }
 .media-choir__leads { margin: 0 0 1.6rem; color: var(--ink-600); font-size: .98rem; }
 .media-item { scroll-margin-top: 120px; }
 .media-item.is-target .video-embed { outline: 3px solid var(--stone-500); outline-offset: 5px; }
+
+/* Concert accordions (one per concert; opens to show its videos) */
+.media-groups { min-width: 0; }
+.media-concert { border-top: 1px solid var(--line-100); scroll-margin-top: 120px; }
+.media-concert:last-of-type { border-bottom: 1px solid var(--line-100); }
+.media-concert > summary {
+  display: flex; align-items: center; gap: 1.1rem;
+  padding: 1.6rem 0; cursor: pointer; list-style: none;
+}
+.media-concert > summary::-webkit-details-marker { display: none; }
+.media-concert > summary:focus-visible { outline: 2px solid var(--stone-500); outline-offset: 4px; }
+.media-concert__text { flex: 1 1 auto; min-width: 0; }
+.media-concert__title { margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.15rem); transition: color .2s var(--ease); }
+.media-concert > summary:hover .media-concert__title { color: var(--stone-500); }
+.media-concert__meta { margin: .35rem 0 0; color: var(--stone-ink); font-size: 1rem; }
+.media-concert__count { flex: none; font-family: var(--font-sans); font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--stone-ink); white-space: nowrap; }
+.media-concert__chev { flex: none; width: .65rem; height: .65rem; margin: -.25rem .3rem 0 .2rem; border-right: 2px solid var(--stone-500); border-bottom: 2px solid var(--stone-500); transform: rotate(45deg); transition: transform .2s var(--ease); }
+.media-concert[open] > summary .media-concert__chev { transform: rotate(-135deg); margin-top: .25rem; }
+.media-concert__body { padding: 0 0 2.75rem; }
+.media-concert__body > .media-choir:first-child { margin-top: .25rem; }
+.media-more { margin-top: clamp(2.75rem, 5vw, 3.75rem); scroll-margin-top: 120px; }
+.media-concert + .media-more { margin-top: clamp(2.75rem, 5vw, 3.75rem); }
+.media-groups > .media-more:first-child { margin-top: 0; }
+.media-more__title { margin: 0 0 1.75rem; font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
+@media (max-width: 560px) { .media-concert__count { display: none; } }
 .media-item__body h4.h3 { margin-top: .5rem; }
 .concert-program__watch { display: inline-block; margin-top: .25rem; font-size: .92rem; font-weight: 600; color: var(--stone-500); text-decoration: none; }
 .concert-program__watch::before { content: "\25B6\FE0E"; font-size: .7em; margin-right: .4em; vertical-align: .08em; }
