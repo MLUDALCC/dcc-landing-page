@@ -1017,25 +1017,24 @@ body.nav-open { overflow: hidden; }
 /* Pop-up player: about 90% of the window on a computer, full screen on a phone */
 html.has-lightbox { overflow: hidden; }
 .media-lightbox {
-  width: min(90vw, calc(86vh * 16 / 9)); max-width: none; max-height: none; aspect-ratio: 16 / 9; height: auto;
+  width: min(calc(100vw - 7rem), calc((100vh - 2.4rem) * 16 / 9)); max-width: none; max-height: none; aspect-ratio: 16 / 9; height: auto;
   padding: 0; border: 0; background: #000; overflow: visible; box-shadow: 0 24px 70px rgba(0,0,0,.55);
 }
 .media-lightbox::backdrop { background: rgba(10,12,15,.88); }
 .media-lightbox__stage { position: absolute; inset: 0; }
 .media-lightbox__stage iframe { width: 100%; height: 100%; border: 0; display: block; }
 .media-lightbox__close {
-  position: absolute; top: -3.1rem; right: 0; width: 2.5rem; height: 2.5rem; padding: 0;
+  position: fixed; top: .6rem; right: .6rem; width: 2.5rem; height: 2.5rem; padding: 0;
   display: flex; align-items: center; justify-content: center;
   background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; cursor: pointer;
   transition: background-color .2s var(--ease);
 }
 .media-lightbox__close:hover { background: rgba(255,255,255,.28); }
 .media-lightbox__close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.media-lightbox__title { position: absolute; left: 0; right: 0; top: 100%; margin: .7rem 0 0; color: #fff; text-align: center; font-size: 1rem; opacity: .85; }
+.media-lightbox__title { display: none; } /* YouTube's own player shows the title */
 @media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) {
   .media-lightbox { width: 100vw; width: min(100vw, calc(100dvh * 16 / 9)); box-shadow: none; }
   .media-lightbox__close { top: .5rem; right: .5rem; background: rgba(0,0,0,.55); z-index: 2; }
-  .media-lightbox__title { display: none; }
 }
 
 .media-groups { isolation: isolate; } /* keeps the videos' soft shadows from leaving a ghost behind when a concert is collapsed */
