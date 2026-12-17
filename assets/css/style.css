@@ -961,15 +961,16 @@ body.nav-open { overflow: hidden; }
 .media-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: clamp(2.25rem, 4vw, 3.25rem);
+  column-gap: clamp(2.25rem, 4vw, 3.25rem);
+  row-gap: clamp(2.75rem, 5vw, 3.75rem); /* rows sit further apart than a video sits from its own title, so each title reads with the video above it */
 }
 @media (max-width: 780px) { .media-grid { grid-template-columns: 1fr; } }
 
 .media-item { display: flex; flex-direction: column; }
-.media-item .video-embed { margin-bottom: 1.6rem; }
+.media-item .video-embed { margin-bottom: .95rem; }
 .media-item__placeholder {
   aspect-ratio: 16/9;
-  margin-bottom: 1.6rem;
+  margin-bottom: .95rem;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
   background: var(--cream-050); border: 1px dashed var(--line-100);
   color: var(--stone-ink);
@@ -979,7 +980,7 @@ body.nav-open { overflow: hidden; }
   font-size: 0.88rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
   color: var(--stone-ink);
 }
-.media-item__body h3 { margin-top: .5rem; }
+.media-item__body h3, .media-item__body h4 { margin-top: .3rem; font-size: 1.55rem; } /* same size as the people names on the Leadership and Board pages, so recording titles sit below the concert heading */
 .media-item__body p { margin-top: .6rem; color: var(--ink-600); font-size: 1.07rem; }
 
 /* Grouped recordings (a concert, then a sub-section per choir) */
@@ -1050,7 +1051,6 @@ html.has-lightbox { overflow: hidden; }
 .media-groups > .media-more:first-child { margin-top: 0; }
 .media-more__title { margin: 0 0 1.75rem; font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
 @media (max-width: 560px) { .media-concert__count { display: none; } }
-.media-item__body h4.h3 { margin-top: .5rem; }
 .concert-program__watch { display: inline-block; margin-top: .25rem; font-size: .92rem; font-weight: 600; color: var(--stone-500); text-decoration: none; }
 .concert-program__watch::before { content: "\25B6\FE0E"; font-size: .7em; margin-right: .4em; vertical-align: .08em; }
 .concert-program__watch:hover { color: var(--stone-600); text-decoration: underline; }
