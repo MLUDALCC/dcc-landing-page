@@ -26,7 +26,15 @@
 
     function makeIframe(item, autoplay) {
       var iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(item.videoId) + "?rel=0" + (autoplay ? "&autoplay=1" : "");
+      var src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(item.videoId) + "?rel=0" + (autoplay ? "&autoplay=1" : "");
+      if (autoplay && /^https?:$/.test(location.protocol)) {
+        /* lets the pop-up hear when the video ends and close itself */
+        src += "&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+        iframe.addEventListener("load", function () {
+          try { iframe.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (err) {}
+        });
+      }
+      iframe.src = src;
       iframe.title = item.title;
       iframe.setAttribute("frameborder", "0");
       iframe.setAttribute("allow", EMBED_ALLOW);
@@ -146,6 +154,28 @@
       }
     }
 
+
+    /* Close the pop-up when the video finishes (YouTube reports state 0 = ended). */
+    window.addEventListener("message", function (e) {
+      if (!lightbox || !lightbox.open || e.origin !== "https://www.youtube-nocookie.com") return;
+      var data = e.data;
+      if (typeof data === "string") { try { data = JSON.parse(data); } catch (err) { return; } }
+      if (!data) return;
+      var ended = (data.event === "onStateChange" && data.info === 0) ||
+                  (data.event === "infoDelivery" && data.info && data.info.playerState === 0);
+      if (ended) lightbox.close();
+    });
+
+    /* Links like <a href="media.html#..." data-video-id="..."> play the video in
+       a pop-up on the current page. Without JavaScript, or with a modified click
+       (new tab, etc.), they still go to the Media page. */
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest("a[data-video-id]");
+      if (!a || typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) return;
+      e.preventDefault();
+      openPlayer({ videoId: a.getAttribute("data-video-id"), title: a.getAttribute("data-video-title") || "Video" }, a);
+    });
 
     window.DCCVideo = { poster: poster, open: openPlayer };
 

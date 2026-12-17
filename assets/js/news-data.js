@@ -270,6 +270,11 @@
           w.className = "concert-program__watch";
           w.textContent = "Watch the video";
           w.href = pc[2];
+          var rec = window.DCCMedia && window.DCCMedia.find(pc[2].split("#")[1]);
+          if (rec && rec.videoId) {
+            w.setAttribute("data-video-id", rec.videoId);
+            w.setAttribute("data-video-title", rec.title);
+          }
           w.setAttribute("aria-label", "Watch the video of " + pc[0]);
           li.appendChild(w);
         }

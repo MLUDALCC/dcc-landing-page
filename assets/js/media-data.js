@@ -92,6 +92,15 @@
     }
   ];
 
+  /* Lets other pages (Performances, News) find a recording by its id so their
+     "Watch the video" links can play it in place. */
+  window.DCCMedia = {
+    find: function (id) {
+      for (var i = 0; i < MEDIA_ITEMS.length; i++) if (MEDIA_ITEMS[i].id === id) return MEDIA_ITEMS[i];
+      return null;
+    }
+  };
+
   document.addEventListener("DOMContentLoaded", function () {
     var root = document.querySelector(".media-groups");
     var seasonListEl = document.querySelector(".year-list");
