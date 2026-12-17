@@ -991,8 +991,10 @@ body.nav-open { overflow: hidden; }
 
 /* Concert accordions (one per concert; opens to show its videos) */
 .media-groups { min-width: 0; }
-.media-concert { border-top: 1px solid var(--line-100); scroll-margin-top: 120px; }
-.media-concert:last-of-type { border-bottom: 1px solid var(--line-100); }
+.media-concert { scroll-margin-top: 120px; }
+/* Every group (concert or standalone heading) is separated by the same thin line, with one at the top and one at the bottom of the list */
+.media-groups > * { border-top: 1px solid var(--line-100); }
+.media-groups > *:last-child { border-bottom: 1px solid var(--line-100); }
 .media-concert > summary {
   display: flex; align-items: center; gap: 1.1rem;
   padding: 1.6rem 0; cursor: pointer; list-style: none;
@@ -1046,10 +1048,10 @@ html.has-lightbox { overflow: hidden; }
 
 .media-groups { isolation: isolate; } /* keeps the videos' soft shadows from leaving a ghost behind when a concert is collapsed */
 .media-concert__body > .media-choir:first-child { margin-top: .25rem; }
-.media-more { margin-top: clamp(2.75rem, 5vw, 3.75rem); scroll-margin-top: 120px; }
-.media-concert + .media-more, .media-more + .media-concert { margin-top: clamp(2.75rem, 5vw, 3.75rem); }
-.media-groups > .media-more:first-child { margin-top: 0; }
-.media-more__title { margin: 0 0 1.75rem; font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
+.media-more { padding: clamp(1.75rem, 3vw, 2.25rem) 0 clamp(2.25rem, 4vw, 2.9rem); scroll-margin-top: 120px; }
+.media-more__head { margin-bottom: 1.75rem; }
+.media-more__title { margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
+.media-more__meta { margin: .35rem 0 0; color: var(--stone-ink); font-size: 1rem; }
 @media (max-width: 560px) { .media-concert__count { display: none; } }
 .concert-program__watch { display: inline-block; margin-top: .25rem; font-size: .92rem; font-weight: 600; color: var(--stone-500); text-decoration: none; }
 .concert-program__watch::before { content: "\25B6\FE0E"; font-size: .7em; margin-right: .4em; vertical-align: .08em; }
