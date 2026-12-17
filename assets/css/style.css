@@ -1000,6 +1000,44 @@ body.nav-open { overflow: hidden; }
 .media-concert__chev { flex: none; width: .65rem; height: .65rem; margin: -.25rem .3rem 0 .2rem; border-right: 2px solid var(--stone-500); border-bottom: 2px solid var(--stone-500); transform: rotate(45deg); transition: transform .2s var(--ease); }
 .media-concert[open] > summary .media-concert__chev { transform: rotate(-135deg); margin-top: .25rem; }
 .media-concert__body { padding: 0 0 2.75rem; }
+/* Video thumbnails (click to open the pop-up player) */
+.video-poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+.video-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s var(--ease), opacity .2s; }
+.video-poster:hover img { transform: scale(1.03); opacity: .92; }
+.video-poster:focus-visible { outline: 3px solid var(--stone-500); outline-offset: 3px; }
+.video-poster__play {
+  position: absolute; left: 50%; top: 50%; width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: rgba(255,255,255,.95); color: var(--stone-500); box-shadow: 0 4px 18px rgba(0,0,0,.35);
+  transition: transform .2s var(--ease);
+}
+.video-poster__play svg { margin-left: .2rem; }
+.video-poster:hover .video-poster__play { transform: scale(1.08); }
+
+/* Pop-up player: about 90% of the window on a computer, full screen on a phone */
+html.has-lightbox { overflow: hidden; }
+.media-lightbox {
+  width: min(90vw, calc(86vh * 16 / 9)); max-width: none; max-height: none; aspect-ratio: 16 / 9; height: auto;
+  padding: 0; border: 0; background: #000; overflow: visible; box-shadow: 0 24px 70px rgba(0,0,0,.55);
+}
+.media-lightbox::backdrop { background: rgba(10,12,15,.88); }
+.media-lightbox__stage { position: absolute; inset: 0; }
+.media-lightbox__stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+.media-lightbox__close {
+  position: absolute; top: -3.1rem; right: 0; width: 2.5rem; height: 2.5rem; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; cursor: pointer;
+  transition: background-color .2s var(--ease);
+}
+.media-lightbox__close:hover { background: rgba(255,255,255,.28); }
+.media-lightbox__close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.media-lightbox__title { position: absolute; left: 0; right: 0; top: 100%; margin: .7rem 0 0; color: #fff; text-align: center; font-size: 1rem; opacity: .85; }
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) {
+  .media-lightbox { width: 100vw; width: min(100vw, calc(100dvh * 16 / 9)); box-shadow: none; }
+  .media-lightbox__close { top: .5rem; right: .5rem; background: rgba(0,0,0,.55); z-index: 2; }
+  .media-lightbox__title { display: none; }
+}
+
 .media-groups { isolation: isolate; } /* keeps the videos' soft shadows from leaving a ghost behind when a concert is collapsed */
 .media-concert__body > .media-choir:first-child { margin-top: .25rem; }
 .media-more { margin-top: clamp(2.75rem, 5vw, 3.75rem); scroll-margin-top: 120px; }
