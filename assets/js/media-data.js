@@ -1,26 +1,73 @@
 /* ============================================================================
    Media page data + rendering (media.html)
 
-   To add a recording, add an object to MEDIA_ITEMS with a "videoId" (the
-   part of the YouTube URL after "watch?v="). An item left without a
-   "videoId" renders as a "Recording coming soon" placeholder tile instead
-   of a broken embed -- useful for a concert that’s on the calendar but
-   hasn’t been recorded/uploaded yet. Everything else (the grid markup) is
-   generated from this list automatically via one shared template.
+   Recordings are organized into GROUPS (a concert or collection). Each group
+   appears under its own heading; within a group, items that have a "section"
+   (e.g. a choir) are gathered under a sub-heading in the order listed.
 
-   Replace or add to these entries as new recordings become available.
+   To add a recording, add an object to MEDIA_ITEMS with:
+     group     id of the group it belongs to (see GROUPS)
+     section   optional -- sub-heading within the group (a key of that
+               group's "sections"), e.g. "Training Choir"
+     id        optional -- makes the recording linkable as
+               media.html#<id> (the Performances page uses this)
+     videoId   the YouTube video id (the part after "embed/" or "watch?v=").
+               An item left without a "videoId" renders as a "Recording
+               coming soon" placeholder instead of a broken embed.
+     title, meta, desc (desc is optional)
+
+   Items appear in the order listed. To add a new concert, add a group to
+   GROUPS (newest first) and give its items that group id.
    ========================================================================= */
 (function () {
   "use strict";
 
-  var MEDIA_ITEMS = [
+  var GROUPS = [
     {
+      id: "fall-2026",
+      title: "DSCC Fall Concert",
+      meta: "November 1, 2026 · Morton H. Meyerson Symphony Center",
+      sections: {
+        "Training Choir": "Brittany Haywood, conductor · Ellie Lin, piano",
+        "Symphonic Voices": "Ellie Lin, conductor · Brittany Haywood, piano · Hyorim Han, violin · Nan Zhang, cello · Rob O’Brien, percussion",
+        "Mixed Ensemble": "Victor C. Johnson, conductor · Cory Curvin, piano",
+        "Combined Choirs": "Ellie Lin, conductor · Cory Curvin, piano · Hyorim Han, violin · Nan Zhang, cello · Rob O’Brien, percussion"
+      }
+    },
+    { id: "earlier", title: "Earlier Recordings" }
+  ];
+
+  var MEDIA_ITEMS = [
+    /* ---- DSCC Fall Concert · Training Choir ---- */
+    { group: "fall-2026", section: "Training Choir", id: "fall-2026-we-can-dream", videoId: "KncjKxDRhfo", title: "We Can Dream", meta: "PinkZebra" },
+    { group: "fall-2026", section: "Training Choir", id: "fall-2026-little-bird", videoId: "4Gc8RqZYl-c", title: "Little Bird", meta: "Traditional, arr. Leo Wanenchak" },
+    { group: "fall-2026", section: "Training Choir", id: "fall-2026-elijah-rock", videoId: "VqJx2Ug3etI", title: "Elijah Rock", meta: "Traditional, arr. Roger Emerson" },
+
+    /* ---- DSCC Fall Concert · Symphonic Voices ---- */
+    { group: "fall-2026", section: "Symphonic Voices", id: "fall-2026-by-night", videoId: "ljo4zcWKk3c", title: "By Night", meta: "Elaine Hagenberg" },
+    { group: "fall-2026", section: "Symphonic Voices", id: "fall-2026-walking-in-the-air", videoId: "__ni7bDBSnU", title: "Walking in the Air (from The Snowman)", meta: "Howard Blake" },
+    { group: "fall-2026", section: "Symphonic Voices", id: "fall-2026-take-me-home-country-roads", videoId: "KZoTDLKdinM", title: "Take Me Home, Country Roads", meta: "John Denver, Bill Danoff, and Taffy Nivert, arr. Hans Grim" },
+    { group: "fall-2026", section: "Symphonic Voices", id: "fall-2026-america-the-beautiful", videoId: "vejGXs3a_yM", title: "America the Beautiful", meta: "Samuel Ward, arr. Jack Nobel White" },
+
+    /* ---- DSCC Fall Concert · Mixed Ensemble ---- */
+    { group: "fall-2026", section: "Mixed Ensemble", id: "fall-2026-plaudite", videoId: "0PswGoOeiKo", title: "Plaudite", meta: "Victor C. Johnson" },
+    { group: "fall-2026", section: "Mixed Ensemble", id: "fall-2026-viva", videoId: "fZ_XveSLs_4", title: "Viva!", meta: "Wolfgang Amadeus Mozart, arr. Patrick M. Liebergen" },
+    { group: "fall-2026", section: "Mixed Ensemble", id: "fall-2026-music-of-life", videoId: "ntZ3aYc0DTU", title: "Music of Life", meta: "B.E. Boykin" },
+    { group: "fall-2026", section: "Mixed Ensemble", id: "fall-2026-fire-dance", videoId: "shE_LabO2c0", title: "Fire Dance", meta: "Daniel Brinsmead" },
+
+    /* ---- DSCC Fall Concert · Combined Choirs ---- */
+    { group: "fall-2026", section: "Combined Choirs", id: "fall-2026-one-voice", videoId: "gpWT6QZY4NM", title: "One Voice", meta: "Barry Manilow, arr. Mark Brymer" },
+
+    /* ---- Earlier recordings ---- */
+    {
+      group: "earlier",
       videoId: "7Aa4BVeEmuE",
       title: "Symphonic Voices with Foreigner",
       meta: "August 28, 2026 · Symphonic Voices",
       desc: "Symphonic Voices joined the rock band Foreigner on stage at Fair Park’s Dos Equis Pavilion, performing the band’s hit “I Want to Know What Love Is.”"
     },
     {
+      group: "earlier",
       videoId: "6vTrdFYh2fc",
       title: "United in Song",
       meta: "Combined Choruses · Victor C. Johnson",
@@ -29,12 +76,20 @@
   ];
 
   document.addEventListener("DOMContentLoaded", function () {
-    var gridEl = document.querySelector(".media-grid");
-    if (!gridEl) return;
+    var root = document.querySelector(".media-groups");
+    if (!root) return;
 
-    function template(item) {
+    function el(tag, className, text) {
+      var e = document.createElement(tag);
+      if (className) e.className = className;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    function template(item, sectioned) {
       var wrap = document.createElement("article");
       wrap.className = "media-item";
+      if (item.id) wrap.id = item.id;
 
       if (item.videoId) {
         var embed = document.createElement("div");
@@ -64,21 +119,59 @@
 
       var body = document.createElement("div");
       body.className = "media-item__body";
-      var meta = document.createElement("span");
-      meta.className = "media-item__meta";
-      meta.textContent = item.meta;
-      var h3 = document.createElement("h3");
-      h3.textContent = item.title;
-      var p = document.createElement("p");
-      p.textContent = item.desc;
-      body.appendChild(meta);
-      body.appendChild(h3);
-      body.appendChild(p);
+      if (item.meta) body.appendChild(el("span", "media-item__meta", item.meta));
+      /* Inside a choir sub-section the piece title is a level-4 heading. */
+      body.appendChild(el(sectioned ? "h4" : "h3", sectioned ? "h3" : "", item.title));
+      if (item.desc) body.appendChild(el("p", "", item.desc));
       wrap.appendChild(body);
 
       return wrap;
     }
 
-    MEDIA_ITEMS.forEach(function (item) { gridEl.appendChild(template(item)); });
+    GROUPS.forEach(function (group) {
+      var items = MEDIA_ITEMS.filter(function (i) { return i.group === group.id; });
+      if (!items.length) return;
+
+      var sec = el("section", "media-group");
+      sec.id = group.id;
+      var head = el("div", "media-group__head");
+      head.appendChild(el("h2", "", group.title));
+      if (group.meta) head.appendChild(el("p", "media-group__meta", group.meta));
+      sec.appendChild(head);
+
+      /* Walk the items in order, starting a new grid whenever the section changes. */
+      var lastSection = null, grid = null;
+      items.forEach(function (item) {
+        var s = item.section || "";
+        if (!grid || s !== lastSection) {
+          if (s) {
+            sec.appendChild(el("h3", "media-choir", s));
+            var leads = group.sections && group.sections[s];
+            if (leads) sec.appendChild(el("p", "media-choir__leads", leads));
+          }
+          grid = el("div", "media-grid");
+          sec.appendChild(grid);
+          lastSection = s;
+        }
+        grid.appendChild(template(item, !!s));
+      });
+
+      root.appendChild(sec);
+    });
+
+    /* Deep links (media.html#fall-2026-little-bird): the content is built
+       after the page loads, so scroll to the target once it exists. */
+    function highlight() {
+      var marked = root.querySelectorAll(".is-target");
+      for (var i = 0; i < marked.length; i++) marked[i].classList.remove("is-target");
+      var id = decodeURIComponent((location.hash || "").slice(1));
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (!target || !root.contains(target)) return;
+      if (target.classList.contains("media-item")) target.classList.add("is-target");
+      requestAnimationFrame(function () { target.scrollIntoView({ block: "start" }); });
+    }
+    highlight();
+    window.addEventListener("hashchange", highlight);
   });
 })();
