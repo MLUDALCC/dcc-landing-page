@@ -34,7 +34,7 @@
         "Combined Choirs": "Ellie Lin, conductor · Cory Curvin, piano · Hyorim Han, violin · Nan Zhang, cello · Rob O’Brien, percussion"
       }
     },
-    { id: "earlier", title: "Earlier Recordings" }
+    { id: "earlier", title: "More Recordings" }
   ];
 
   var MEDIA_ITEMS = [
@@ -58,7 +58,15 @@
     /* ---- DSCC Fall Concert · Combined Choirs ---- */
     { group: "fall-2026", section: "Combined Choirs", id: "fall-2026-one-voice", videoId: "gpWT6QZY4NM", title: "One Voice", meta: "Barry Manilow, arr. Mark Brymer" },
 
-    /* ---- Earlier recordings ---- */
+    /* ---- More recordings (standalone, not part of the concert set) ---- */
+    {
+      group: "earlier",
+      id: "one-voice",
+      videoId: "NDfNJQ4Lrdc",
+      title: "One Voice",
+      meta: "Combined Choirs · Barry Manilow, arr. Mark Brymer",
+      desc: "The combined choirs of the Dallas Symphony Children’s Chorus perform “One Voice” — the song on its own, from the DSCC Fall Concert at the Morton H. Meyerson Symphony Center."
+    },
     {
       group: "earlier",
       videoId: "7Aa4BVeEmuE",
