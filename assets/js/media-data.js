@@ -277,6 +277,15 @@
       return true;
     }
 
+    /* Some browsers leave a faint ghost of the videos' soft shadows on screen
+       after a concert is collapsed. Nudging the list to repaint clears it. */
+    root.addEventListener("toggle", function (e) {
+      if (e.target.open) return;
+      root.style.visibility = "hidden";
+      void root.offsetHeight;
+      requestAnimationFrame(function () { root.style.visibility = ""; });
+    }, true);
+
     var today = new Date();
     var currentSeason = seasonOfDate(today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate()));
     if (!goToHash()) selectSeason(seasons.indexOf(currentSeason) !== -1 ? currentSeason : seasons[0]);

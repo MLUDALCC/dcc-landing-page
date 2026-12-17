@@ -1000,6 +1000,7 @@ body.nav-open { overflow: hidden; }
 .media-concert__chev { flex: none; width: .65rem; height: .65rem; margin: -.25rem .3rem 0 .2rem; border-right: 2px solid var(--stone-500); border-bottom: 2px solid var(--stone-500); transform: rotate(45deg); transition: transform .2s var(--ease); }
 .media-concert[open] > summary .media-concert__chev { transform: rotate(-135deg); margin-top: .25rem; }
 .media-concert__body { padding: 0 0 2.75rem; }
+.media-groups { isolation: isolate; } /* keeps the videos' soft shadows from leaving a ghost behind when a concert is collapsed */
 .media-concert__body > .media-choir:first-child { margin-top: .25rem; }
 .media-more { margin-top: clamp(2.75rem, 5vw, 3.75rem); scroll-margin-top: 120px; }
 .media-concert + .media-more { margin-top: clamp(2.75rem, 5vw, 3.75rem); }
