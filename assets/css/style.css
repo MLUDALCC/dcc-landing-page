@@ -1047,7 +1047,7 @@ html.has-lightbox { overflow: hidden; }
 .media-groups { isolation: isolate; } /* keeps the videos' soft shadows from leaving a ghost behind when a concert is collapsed */
 .media-concert__body > .media-choir:first-child { margin-top: .25rem; }
 .media-more { margin-top: clamp(2.75rem, 5vw, 3.75rem); scroll-margin-top: 120px; }
-.media-concert + .media-more { margin-top: clamp(2.75rem, 5vw, 3.75rem); }
+.media-concert + .media-more, .media-more + .media-concert { margin-top: clamp(2.75rem, 5vw, 3.75rem); }
 .media-groups > .media-more:first-child { margin-top: 0; }
 .media-more__title { margin: 0 0 1.75rem; font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
 @media (max-width: 560px) { .media-concert__count { display: none; } }

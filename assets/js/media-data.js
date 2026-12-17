@@ -26,6 +26,8 @@
    A group with  plain: true  and a "season" ("2026/27") is a standalone
    heading (not collapsible) for recordings outside a concert set, such as
    "Combined Chorus" or a one-off performance; it can have a "meta" line too.
+   Give it a "date" so it sorts with the concerts (newest first). A group with
+   pin: true  (the Combined Chorus) is always shown first within its season.
    ========================================================================= */
 (function () {
   "use strict";
@@ -43,9 +45,9 @@
         "Combined Chorus": "Ellie Lin, conductor · Cory Curvin, piano · Hyorim Han, violin · Nan Zhang, cello · Rob O’Brien, percussion"
       }
     },
-    { id: "combined-2026-27", season: "2026/27", plain: true, title: "Combined Chorus" },
-    { id: "foreigner-performance", season: "2026/27", plain: true, title: "Performance with Foreigner", meta: "August 28, 2026 · Dos Equis Pavilion, Fair Park" },
-    { id: "combined-2025-26", season: "2025/26", plain: true, title: "Combined Chorus" }
+    { id: "combined-2026-27", season: "2026/27", plain: true, pin: true, title: "Combined Chorus" },
+    { id: "foreigner-performance", season: "2026/27", date: "2026-08-28", plain: true, title: "Performance with Foreigner", meta: "August 28, 2026 · Dos Equis Pavilion, Fair Park" },
+    { id: "combined-2025-26", season: "2025/26", plain: true, pin: true, title: "Combined Chorus" }
   ];
 
   var MEDIA_ITEMS = [
@@ -252,14 +254,20 @@
       }
       root.innerHTML = "";
       var inSeason = GROUPS.filter(function (g) { return seasonOfGroup(g) === season && itemsOf(g).length; });
-      /* Concerts newest first, then "More Recordings". */
+      /* Pinned groups (the Combined Chorus) come first; everything else follows
+         newest first. Groups without a date sort last, in the order listed. */
       inSeason
-        .filter(function (g) { return !g.plain; })
-        .sort(function (a, b) { return a.date < b.date ? 1 : -1; })
-        .forEach(function (g) { root.appendChild(concertTemplate(g, itemsOf(g))); });
-      inSeason
-        .filter(function (g) { return g.plain; })
-        .forEach(function (g) { root.appendChild(moreTemplate(g, itemsOf(g))); });
+        .map(function (g, i) { return { g: g, i: i }; })
+        .sort(function (a, b) {
+          if (!!a.g.pin !== !!b.g.pin) return a.g.pin ? -1 : 1;
+          var da = a.g.date || "", db = b.g.date || "";
+          if (da !== db) return da < db ? 1 : -1;
+          return a.i - b.i;
+        })
+        .forEach(function (entry) {
+          var g = entry.g;
+          root.appendChild(g.plain ? moreTemplate(g, itemsOf(g)) : concertTemplate(g, itemsOf(g)));
+        });
     }
 
     /* Deep links (media.html#fall-2026-little-bird, or #fall-2026 for the whole
