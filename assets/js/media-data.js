@@ -23,8 +23,9 @@
    To add a concert, add a group to GROUPS with an id, a "date"
    ("YYYY-MM-DD", which sets the season and the order), a title, a meta line
    and (optionally) "sections" -- choir name -> conductor/accompanist line.
-   A group with  plain: true  and a "season" ("2026/27") is the
-   "More Recordings" list for that season (not collapsible).
+   A group with  plain: true  and a "season" ("2026/27") is a standalone
+   heading (not collapsible) for recordings outside a concert set, such as
+   "Combined Choirs" or a one-off performance; it can have a "meta" line too.
    ========================================================================= */
 (function () {
   "use strict";
@@ -42,8 +43,9 @@
         "Combined Choirs": "Ellie Lin, conductor · Cory Curvin, piano · Hyorim Han, violin · Nan Zhang, cello · Rob O’Brien, percussion"
       }
     },
-    { id: "more-2026-27", season: "2026/27", plain: true, title: "More Recordings" },
-    { id: "more-2025-26", season: "2025/26", plain: true, title: "More Recordings" }
+    { id: "combined-2026-27", season: "2026/27", plain: true, title: "Combined Choirs" },
+    { id: "foreigner-performance", season: "2026/27", plain: true, title: "Performance with Foreigner", meta: "August 28, 2026 · Dos Equis Pavilion, Fair Park" },
+    { id: "combined-2025-26", season: "2025/26", plain: true, title: "Combined Choirs" }
   ];
 
   var MEDIA_ITEMS = [
@@ -69,26 +71,26 @@
 
     /* ---- More recordings (standalone, not part of a concert set) ---- */
     {
-      group: "more-2026-27",
+      group: "combined-2026-27",
       id: "one-voice",
       videoId: "NDfNJQ4Lrdc",
       title: "One Voice",
-      meta: "Combined Choirs · Barry Manilow, arr. Mark Brymer",
+      meta: "Barry Manilow, arr. Mark Brymer",
       desc: "The combined choirs of the Dallas Symphony Children’s Chorus perform “One Voice” — the song on its own, from the DSCC Fall Concert at the Morton H. Meyerson Symphony Center."
     },
     {
-      group: "more-2026-27",
+      group: "foreigner-performance",
       id: "foreigner-2026",
       videoId: "7Aa4BVeEmuE",
-      title: "Symphonic Voices with Foreigner",
-      meta: "August 28, 2026 · Symphonic Voices",
+      title: "I Want to Know What Love Is",
+      meta: "Symphonic Voices with Foreigner",
       desc: "Symphonic Voices joined the rock band Foreigner on stage at Fair Park’s Dos Equis Pavilion, performing the band’s hit “I Want to Know What Love Is.”"
     },
     {
-      group: "more-2025-26",
+      group: "combined-2025-26",
       videoId: "6vTrdFYh2fc",
       title: "United in Song",
-      meta: "Combined Choruses · Victor C. Johnson",
+      meta: "Victor C. Johnson",
       desc: "The combined choruses of the Dallas Symphony Children’s Chorus perform “United in Song” — young voices coming together to create something extraordinary."
     }
   ];
@@ -205,7 +207,10 @@
     function moreTemplate(group, items) {
       var sec = el("section", "media-more");
       sec.id = group.id;
-      sec.appendChild(el("h2", "media-more__title", group.title));
+      var head = el("div", "media-more__head");
+      head.appendChild(el("h2", "media-more__title", group.title));
+      if (group.meta) head.appendChild(el("p", "media-more__meta", group.meta));
+      sec.appendChild(head);
       fillItems(sec, group, items);
       return sec;
     }
