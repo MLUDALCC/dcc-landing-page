@@ -25,7 +25,7 @@
    and (optionally) "sections" -- choir name -> conductor/accompanist line.
    A group with  plain: true  and a "season" ("2026/27") is a standalone
    heading (not collapsible) for recordings outside a concert set, such as
-   "Combined Choirs" or a one-off performance; it can have a "meta" line too.
+   "Combined Chorus" or a one-off performance; it can have a "meta" line too.
    ========================================================================= */
 (function () {
   "use strict";
@@ -40,12 +40,12 @@
         "Training Choir": "Brittany Haywood, conductor · Ellie Lin, piano",
         "Symphonic Voices": "Ellie Lin, conductor · Brittany Haywood, piano · Hyorim Han, violin · Nan Zhang, cello · Rob O’Brien, percussion",
         "Mixed Ensemble": "Victor C. Johnson, conductor · Cory Curvin, piano",
-        "Combined Choirs": "Ellie Lin, conductor · Cory Curvin, piano · Hyorim Han, violin · Nan Zhang, cello · Rob O’Brien, percussion"
+        "Combined Chorus": "Ellie Lin, conductor · Cory Curvin, piano · Hyorim Han, violin · Nan Zhang, cello · Rob O’Brien, percussion"
       }
     },
-    { id: "combined-2026-27", season: "2026/27", plain: true, title: "Combined Choirs" },
+    { id: "combined-2026-27", season: "2026/27", plain: true, title: "Combined Chorus" },
     { id: "foreigner-performance", season: "2026/27", plain: true, title: "Performance with Foreigner", meta: "August 28, 2026 · Dos Equis Pavilion, Fair Park" },
-    { id: "combined-2025-26", season: "2025/26", plain: true, title: "Combined Choirs" }
+    { id: "combined-2025-26", season: "2025/26", plain: true, title: "Combined Chorus" }
   ];
 
   var MEDIA_ITEMS = [
@@ -66,8 +66,8 @@
     { group: "fall-2026", section: "Mixed Ensemble", id: "fall-2026-music-of-life", videoId: "ntZ3aYc0DTU", title: "Music of Life", meta: "B.E. Boykin" },
     { group: "fall-2026", section: "Mixed Ensemble", id: "fall-2026-fire-dance", videoId: "shE_LabO2c0", title: "Fire Dance", meta: "Daniel Brinsmead" },
 
-    /* ---- DSCC Fall Concert · Combined Choirs ---- */
-    { group: "fall-2026", section: "Combined Choirs", id: "fall-2026-one-voice", videoId: "gpWT6QZY4NM", title: "One Voice", meta: "Barry Manilow, arr. Mark Brymer" },
+    /* ---- DSCC Fall Concert · Combined Chorus ---- */
+    { group: "fall-2026", section: "Combined Chorus", id: "fall-2026-one-voice", videoId: "gpWT6QZY4NM", title: "One Voice", meta: "Barry Manilow, arr. Mark Brymer" },
 
     /* ---- More recordings (standalone, not part of a concert set) ---- */
     {
@@ -76,7 +76,7 @@
       videoId: "NDfNJQ4Lrdc",
       title: "One Voice",
       meta: "Barry Manilow, arr. Mark Brymer",
-      desc: "The combined choirs of the Dallas Symphony Children’s Chorus perform “One Voice” — the song on its own, from the DSCC Fall Concert at the Morton H. Meyerson Symphony Center."
+      desc: "The Combined Chorus of the Dallas Symphony Children’s Chorus performs “One Voice” — the song on its own, from the DSCC Fall Concert at the Morton H. Meyerson Symphony Center."
     },
     {
       group: "foreigner-performance",
@@ -91,7 +91,7 @@
       videoId: "6vTrdFYh2fc",
       title: "United in Song",
       meta: "Victor C. Johnson",
-      desc: "The combined choruses of the Dallas Symphony Children’s Chorus perform “United in Song” — young voices coming together to create something extraordinary."
+      desc: "The Combined Chorus of the Dallas Symphony Children’s Chorus performs “United in Song” — young voices coming together to create something extraordinary."
     }
   ];
 

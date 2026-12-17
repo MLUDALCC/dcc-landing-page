@@ -176,7 +176,7 @@
           ]
         },
         {
-          choir: "Combined Choirs",
+          choir: "Combined Chorus",
           leads: "Ellie Lin, conductor \u00b7 Cory Curvin, piano \u00b7 Hyorim Han, violin \u00b7 Nan Zhang, cello \u00b7 Rob O\u2019Brien, percussion",
           pieces: [
             ["One Voice", "Barry Manilow, arr. Mark Brymer", "media.html#fall-2026-one-voice"]
