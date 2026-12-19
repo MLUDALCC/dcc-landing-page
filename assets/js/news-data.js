@@ -18,6 +18,23 @@
   var NEWS_ITEMS = [
     {
       year: 2026,
+      date: "December 13, 2026",
+      sortDate: "2026-12-13",
+      title: "Training Choir Sings at Shiloh Missionary Baptist Church\u2019s Christmas Service",
+      blurb: "Training Choir joined the 10am Christmas service at Shiloh Missionary Baptist Church in Plano on Sunday, December 13, where Victor Johnson serves as music director. The choir sang three selections in the church\u2019s \u201cBeyond the Manger\u201d Christmas program.",
+      program: [
+        {
+          choir: "Training Choir",
+          pieces: [
+            ["The Baby of Bethlehem"],
+            ["Christmastime Is Here"],
+            ["O Come, All Ye Faithful"]
+          ]
+        }
+      ]
+    },
+    {
+      year: 2026,
       date: "November 1, 2026",
       sortDate: "2026-11-01",
       title: "DSCC Fall Concert Opens the 2026/27 Season at the Meyerson",
