@@ -240,14 +240,25 @@
     {
       startDate: "2026-12-13",
       title: "Performance at Shiloh Missionary Baptist Church",
-      tag: "December 13, 2026 · Training Choir",
-      desc: "Training Choir joins a worship service at Shiloh Missionary Baptist Church in Plano, where Victor Johnson serves as music director.",
-      pastDesc: "Training Choir joined a worship service at Shiloh Missionary Baptist Church in Plano, where Victor Johnson serves as music director.",
+      tag: "December 13, 2026 · 10am · Training Choir",
+      desc: "Training Choir joins the 10am Christmas service at Shiloh Missionary Baptist Church in Plano, where Victor Johnson serves as music director.",
+      pastDesc: "Training Choir joined the 10am Christmas service at Shiloh Missionary Baptist Church in Plano, where Victor Johnson serves as music director, singing three selections in the church\u2019s \u201cBeyond the Manger\u201d Christmas program.",
       facts: [
         ["Date", "December 13, 2026"],
+        ["Time", "10am"],
         ["Choir", "Training Choir"],
         ["Location", "Shiloh Missionary Baptist Church"],
         ["Address", "920 14th Street\nPlano, TX 75074"]
+      ],
+      program: [
+        {
+          choir: "Training Choir",
+          pieces: [
+            ["The Baby of Bethlehem"],
+            ["Christmastime Is Here"],
+            ["O Come, All Ye Faithful"]
+          ]
+        }
       ]
     },
     {
