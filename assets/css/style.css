@@ -994,7 +994,10 @@ body.nav-open { overflow: hidden; }
 .media-concert { scroll-margin-top: 120px; }
 /* Every group (concert or standalone heading) is separated by the same thin line, with one at the top and one at the bottom of the list */
 .media-groups > * { border-top: 1px solid var(--line-100); }
-.media-groups > *:last-child { border-bottom: 1px solid var(--line-100); }
+/* The list ends the way the News and Performances lists do: a closing line only when it ends on a collapsed concert bar;
+   a plain section just stops, so the space before the next band is the same standard section padding as everywhere else. */
+.media-groups > details.media-concert:last-child { border-bottom: 1px solid var(--line-100); }
+.media-groups > .media-more:last-child { padding-bottom: 0; }
 .media-concert > summary {
   display: flex; align-items: center; gap: 1.1rem;
   padding: 1.6rem 0; cursor: pointer; list-style: none;
