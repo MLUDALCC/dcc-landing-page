@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Video autoplay test (temporary)</title>
+<link rel="stylesheet" href="assets/css/style.css?v=190">
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem 1.25rem 4rem; background: #fff; color: #1a1a1a; line-height: 1.5; }
+  main { max-width: 42rem; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  .note { background: #f3f3f3; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  ol li { margin-bottom: .5rem; }
+  code { background: #eee; padding: .1rem .35rem; border-radius: 4px; font-size: .92em; word-break: break-all; }
+  .go { display: inline-block; font-size: 1.15rem; padding: .85rem 1.6rem; background: #1a5a96; color: #fff; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; }
+  .tag { font-weight: 700; }
+  /* plain overlay used by variants C and D (not a <dialog>) */
+  .vt-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 99999; display: flex; align-items: center; justify-content: center; }
+  .vt-box { width: min(92vw, calc(88vh * 16 / 9)); aspect-ratio: 16 / 9; background: #000; position: relative; }
+  .vt-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .vt-close { position: fixed; top: 1rem; right: 1.25rem; z-index: 100000; font-size: 1.6rem; line-height: 1; padding: .4rem .7rem; background: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main id="main">
+  <h1>Video autoplay test</h1>
+  <p>Temporary page. It is not linked from anywhere on the site and will be deleted after testing.</p>
+
+  <div id="menu">
+    <div class="note">
+      <p class="tag">How to test (in Safari)</p>
+      <ol>
+        <li>Open a <strong>new Private Window</strong> (File &rsaquo; New Private Window, or Shift+Cmd+N). A private window starts with nothing cached, which is the "first time" situation.</li>
+        <li>Paste one of the four addresses below into it.</li>
+        <li>Click the blue button <strong>once</strong> and don't touch anything else. Note whether the video starts <strong>by itself, with sound</strong>, or waits for you to press play.</li>
+        <li>Close the private window. Use a fresh private window for each of the four.</li>
+      </ol>
+    </div>
+    <ul>
+      <li><span class="tag">A</span> &ndash; the site's player as it is now: <code>https://www.dalcc.org/video-test.html?v=a</code></li>
+      <li><span class="tag">B</span> &ndash; the site's player, with YouTube's player pre-loaded in the background when the page opens: <code>https://www.dalcc.org/video-test.html?v=b</code></li>
+      <li><span class="tag">C</span> &ndash; a copy of how the LA Children's Chorus site builds its player: <code>https://www.dalcc.org/video-test.html?v=c</code></li>
+      <li><span class="tag">D</span> &ndash; the site's player settings, in a plain pop-up instead of the browser's built-in dialog: <code>https://www.dalcc.org/video-test.html?v=d</code></li>
+    </ul>
+  </div>
+
+  <div id="variant" hidden>
+    <p><span class="tag" id="label"></span></p>
+    <p id="btnhost"></p>
+    <p style="margin-top:2rem;font-size:.95rem;color:#555">Reload this page (or open a new private window) before trying another variant.</p>
+  </div>
+</main>
+
+<script src="assets/js/video-lightbox.js?v=2"></script>
+<script>
+(function () {
+  "use strict";
+  var VIDEO = { videoId: "NDfNJQ4Lrdc", title: "One Voice (test)" };
+  var v = (new URLSearchParams(location.search).get("v") || "").toLowerCase();
+  if (["a", "b", "c", "d"].indexOf(v) === -1) return;
+
+  document.getElementById("menu").hidden = true;
+  document.getElementById("variant").hidden = false;
+  var labels = {
+    a: "Variant A: the site's player as it is now",
+    b: "Variant B: the site's player, with YouTube pre-loaded in the background",
+    c: "Variant C: built the way the LA Children's Chorus site builds it",
+    d: "Variant D: the site's player settings in a plain pop-up"
+  };
+  document.getElementById("label").textContent = labels[v];
+  var host = document.getElementById("btnhost");
+
+  /* ---- A and B: the real site player (a link, handled by video-lightbox.js) ---- */
+  if (v === "a" || v === "b") {
+    var a = document.createElement("a");
+    a.href = "media.html";
+    a.className = "go";
+    a.textContent = "Play the video";
+    a.setAttribute("data-video-id", VIDEO.videoId);
+    a.setAttribute("data-video-title", VIDEO.title);
+    host.appendChild(a);
+  }
+
+  /* ---- B: warm up YouTube's player in a hidden frame as soon as the page is ready ---- */
+  if (v === "b") {
+    ["https://www.youtube-nocookie.com", "https://i.ytimg.com"].forEach(function (u) {
+      var l = document.createElement("link");
+      l.rel = "preconnect";
+      l.href = u;
+      document.head.appendChild(l);
+    });
+    var warm = document.createElement("iframe");
+    warm.src = "https://www.youtube-nocookie.com/embed/" + VIDEO.videoId + "?rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    warm.setAttribute("aria-hidden", "true");
+    warm.tabIndex = -1;
+    warm.style.cssText = "position:absolute;left:-9999px;top:0;width:320px;height:180px;border:0;visibility:hidden";
+    document.body.appendChild(warm);
+  }
+
+  /* ---- C and D: plain overlay with the player created straight inside the click ---- */
+  function overlay(src, allow, extraAttrs) {
+    var ov = document.createElement("div");
+    ov.className = "vt-overlay";
+    var box = document.createElement("div");
+    box.className = "vt-box";
+    var f = document.createElement("iframe");
+    f.src = src;
+    f.setAttribute("allow", allow);
+    f.setAttribute("allowfullscreen", "allowfullscreen");
+    f.title = VIDEO.title;
+    if (extraAttrs) Object.keys(extraAttrs).forEach(function (k) { f.setAttribute(k, extraAttrs[k]); });
+    box.appendChild(f);
+    ov.appendChild(box);
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "vt-close";
+    close.setAttribute("aria-label", "Close");
+    close.textContent = "\u00d7";
+    close.addEventListener("click", function () { ov.remove(); close.remove(); });
+    document.body.appendChild(ov);
+    document.body.appendChild(close);
+  }
+
+  if (v === "c" || v === "d") {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "go";
+    b.textContent = "Play the video";
+    b.addEventListener("click", function () {
+      if (v === "c") {
+        /* same address and settings the LA Children's Chorus site's pop-up uses */
+        overlay(
+          "https://www.youtube-nocookie.com/embed/" + VIDEO.videoId + "?autoplay=1&autohide=1&fs=1&rel=0&hd=1&wmode=transparent&enablejsapi=1&html5=1&controls=0&showinfo=0",
+          "autoplay; fullscreen"
+        );
+      } else {
+        /* same address and settings as the site's own player */
+        overlay(
+          "https://www.youtube-nocookie.com/embed/" + VIDEO.videoId + "?rel=0&autoplay=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin),
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+          { referrerpolicy: "strict-origin-when-cross-origin" }
+        );
+      }
+    });
+    host.appendChild(b);
+  }
+})();
+</script>
+</body>
+</html>
