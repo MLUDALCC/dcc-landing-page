@@ -723,6 +723,15 @@ body.nav-open { overflow: hidden; }
 .stat-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .stat-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin-inline: auto; }
 .stat-grid--3 .stat__num, .stat-grid--2 .stat__num { max-width: none; }
+.stat-grid--5 { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.45fr); gap: 2rem 1.5rem; }
+.stat-grid--5 .stat::before { left: -.75rem; }
+@media (max-width: 1000px) {
+  /* five stats don't fit one row: two per row, with the fifth centred on a row of its own */
+  .stat-grid--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.4rem; }
+  .stat-grid--5 .stat::before { left: -1rem; }
+  .stat-grid--5 .stat:nth-child(3)::before, .stat-grid--5 .stat:nth-child(5)::before { display: none; }
+  .stat-grid--5 .stat:last-child { grid-column: 1 / -1; }
+}
 @media (max-width: 780px) {
   .stat-grid--3 { grid-template-columns: minmax(0, 1fr); row-gap: 2.2rem; }
   .stat-grid--3 .stat::before { display: none; }
