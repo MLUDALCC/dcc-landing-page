@@ -517,7 +517,22 @@
           <h3 class="audition-form__group">One last thing</h3>
           <div class="donate-field">
             <label for="aud-heard">How did you hear about the DCC?<span class="req" aria-hidden="true"> *</span></label>
-            <input type="text" id="aud-heard" name="heardAbout" required>
+            <select id="aud-heard" name="heardAbout" required>
+              <option value="">Select one</option>
+              <option value="Friend or family member">Friend or family member</option>
+              <option value="Current or former DCC family">Current or former DCC family</option>
+              <option value="School or choir director">School or choir director</option>
+              <option value="Dallas Symphony Orchestra concert or event">Dallas Symphony Orchestra concert or event</option>
+              <option value="DCC performance or community event">DCC performance or community event</option>
+              <option value="Social media">Social media</option>
+              <option value="Web search">Web search</option>
+              <option value="DCC email or newsletter">DCC email or newsletter</option>
+              <option value="Other">Other (please specify)</option>
+            </select>
+          </div>
+          <div class="donate-field" id="aud-row-heard-other" hidden>
+            <label for="aud-heard-other">Please tell us how you heard about the DCC<span class="req" aria-hidden="true"> *</span></label>
+            <input type="text" id="aud-heard-other" name="heardAboutOther" maxlength="100">
           </div>
 
           <label class="donate-checkbox">
@@ -955,11 +970,34 @@
       });
     })();
 
+    // "How did you hear about the DCC?": choosing Other opens a short text box.
+    (function () {
+      var sel = document.getElementById("aud-heard");
+      var row = document.getElementById("aud-row-heard-other");
+      var other = document.getElementById("aud-heard-other");
+      if (!sel || !row || !other) return;
+      sel.addEventListener("change", function () {
+        var isOther = sel.value === "Other";
+        row.hidden = !isOther;
+        other.required = isOther;
+        if (isOther) other.focus(); else other.value = "";
+      });
+    })();
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       hideError();
 
       var genderInput = form.querySelector('input[name="gender"]:checked');
+      // One value goes to the sheet: the chosen option, or "Other: ..." with the family's own words.
+      var heardChoice = val("heardAbout");
+      var heardOther = val("heardAboutOther");
+      if (heardChoice === "Other" && !heardOther) {
+        showError("Please tell us how you heard about the DCC.");
+        form.elements["heardAboutOther"].focus();
+        return;
+      }
+      var heardAbout = heardChoice === "Other" ? "Other: " + heardOther : heardChoice;
       var data = {
         studentFirstName: val("studentFirstName"),
         studentLastName: val("studentLastName"),
@@ -989,7 +1027,7 @@
         parent2Zip: val("parent2Zip"),
         parent2Email: val("parent2Email"),
         parent2Phone: phone("parent2Phone"),
-        heardAbout: val("heardAbout"),
+        heardAbout: heardAbout,
         raceEthnicity: Array.prototype.map.call(form.querySelectorAll('input[name="raceEthnicity"]:checked'), function (c) { return c.value; }).join("; "),
         schoolType: val("schoolType"),
         schoolCounty: notListed(val("schoolCounty")),
