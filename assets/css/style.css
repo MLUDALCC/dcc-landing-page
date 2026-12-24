@@ -1030,13 +1030,17 @@ body.nav-open { overflow: hidden; }
 .video-poster:hover img { transform: scale(1.03); opacity: .92; }
 .video-poster:focus-visible { outline: 3px solid var(--stone-500); outline-offset: 3px; }
 .video-poster__play {
-  position: absolute; left: 50%; top: 50%; width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem;
+  position: absolute; left: 50%; top: 50%; width: clamp(3rem, 13%, 4.4rem); aspect-ratio: 1; translate: -50% -50%; /* sized to the thumbnail: smaller on small thumbnails, never above 4.4rem */
   display: flex; align-items: center; justify-content: center; border-radius: 50%;
-  background: rgba(255,255,255,.95); color: var(--stone-500); box-shadow: 0 4px 18px rgba(0,0,0,.35);
-  transition: transform .2s var(--ease);
+  /* Frosted glass: a lightly tinted, translucent disc that blurs the photo behind it, with a thin light rim. The tint keeps the white arrow readable on bright frames too. */
+  background: rgba(24,28,34,.30); color: #fff;
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 4px 18px rgba(0,0,0,.3);
+  transition: transform .2s var(--ease), background .2s;
 }
-.video-poster__play svg { margin-left: .2rem; }
-.video-poster:hover .video-poster__play { transform: scale(1.08); }
+.video-poster__play svg { width: 38%; height: auto; margin-left: 4%; filter: drop-shadow(0 1px 3px rgba(0,0,0,.4)); }
+.video-poster:hover .video-poster__play { transform: scale(1.08); background: rgba(24,28,34,.42); }
 
 /* Pop-up player: about 90% of the window on a computer, full screen on a phone */
 html.has-lightbox { overflow: hidden; }
