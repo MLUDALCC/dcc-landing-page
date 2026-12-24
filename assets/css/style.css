@@ -737,6 +737,7 @@ body.nav-open { overflow: hidden; }
   .stat-grid--3 .stat::before { display: none; }
 }
 
+.access-lead { margin: 1.1rem 0 0; font-family: var(--font-serif); font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.25; color: var(--stone-500); }
 .stat-footnote { margin: 1.75rem 0 0; text-align: center; font-size: .98rem; color: var(--stone-ink); }
 
 /* ---- County map (Our Impact page) ------------------------------------------
