@@ -262,6 +262,25 @@
       ]
     },
     {
+      startDate: "2027-04-30",
+      endDate: "2027-05-01",
+      title: "The Lord of the Rings: The Fellowship of the Ring – In Concert",
+      tag: "April 30 & May 1, 2027 · 7:30pm · Symphonic Voices",
+      badge: "Tickets On Sale Now",
+      desc: "Symphonic Voices joins the FILMharmonique Orchestra and Choir at the Music Hall at Fair Park for this movie-in-concert presentation. As the film plays in high definition, Howard Shore’s Academy Award–winning score is performed live. The music, sung in English and in Tolkien’s invented languages, including Elvish, follows Frodo and the Fellowship on their quest across Middle-earth.",
+      pastDesc: "Symphonic Voices joined the FILMharmonique Orchestra and Choir at the Music Hall at Fair Park for this movie-in-concert presentation, with Howard Shore’s Academy Award–winning score performed live as the film played in high definition.",
+      facts: [
+        ["Dates", "April 30 & May 1, 2027"],
+        ["Time", "7:30pm"],
+        ["Choir", "Symphonic Voices"],
+        ["With", "FILMharmonique Orchestra and Choir"],
+        ["Location", "Music Hall at Fair Park"],
+        ["Address", "909 1st Avenue\nDallas, TX 75210"]
+      ],
+      note: "Doors open at 6:30pm.",
+      ctas: [{ label: "Buy Tickets", href: "https://broadwaydallas.org/shows/the-lord-of-the-rings-the-fellowship-of-the-ring-in-concert/" }]
+    },
+    {
       startDate: "2027-05-02",
       title: "DSCC Spring Concert",
       tag: "May 2, 2027 · 7:30pm · All Choirs",

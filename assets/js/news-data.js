@@ -18,6 +18,14 @@
   var NEWS_ITEMS = [
     {
       year: 2026,
+      date: "December 2026",
+      sortDate: "2026-12-31",
+      title: "Symphonic Voices to Perform in The Lord of the Rings in Concert",
+      blurb: "This spring, Symphonic Voices will join the FILMharmonique Orchestra and Choir for The Lord of the Rings: The Fellowship of the Ring – In Concert at the Music Hall at Fair Park. The film will be shown in high definition while Howard Shore’s Academy Award–winning score is performed live. The music, sung in English and in Tolkien’s invented languages, including Elvish, follows Frodo and the Fellowship on their quest across Middle-earth. Performances are on Friday, April 30, and Saturday, May 1, 2027, at 7:30pm, and tickets are on sale now.",
+      ctas: [{ label: "Buy Tickets", href: "https://broadwaydallas.org/shows/the-lord-of-the-rings-the-fellowship-of-the-ring-in-concert/" }]
+    },
+    {
+      year: 2026,
       date: "December 13, 2026",
       sortDate: "2026-12-13",
       title: "Training Choir Sings at Shiloh Missionary Baptist Church\u2019s Christmas Service",
