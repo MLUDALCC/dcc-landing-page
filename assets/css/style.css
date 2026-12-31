@@ -1893,6 +1893,10 @@ button.cal-day:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0
 .accordion__panel-inner a { color: var(--graphite-900); text-decoration: underline; text-decoration-color: var(--stone-500); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color .2s; }
 .accordion__panel-inner a:hover, .accordion__panel-inner a:focus-visible { text-decoration-color: var(--graphite-900); }
 
+/* Links in running text and fact lists: same text colour, thin accent underline, so they read as clickable without hovering (e.g. on phones). */
+.body-text a:not(.btn), .program-facts dd a { text-decoration: underline; text-decoration-color: var(--stone-500); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.body-text a:not(.btn):hover, .body-text a:not(.btn):focus-visible, .program-facts dd a:hover, .program-facts dd a:focus-visible { text-decoration-color: currentColor; }
+
 /* ---- Concert program (collapsed "View the program" on News and Performances cards) ---- */
 .concert-program { margin-top: 1.4rem; border-top: 1px solid var(--line-100); }
 .concert-program > summary { cursor: pointer; padding: 1rem 0; font-family: var(--font-sans); font-weight: 500; font-size: 1.05rem; color: var(--graphite-900); }
