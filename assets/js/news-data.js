@@ -43,6 +43,13 @@
     },
     {
       year: 2026,
+      date: "December 12–20, 2026",
+      sortDate: "2026-12-12",
+      title: "Symphonic Voices Joins the DSO for Its Annual Holiday Concerts",
+      blurb: "Symphonic Voices of the Dallas Symphony Children’s Chorus (DSCC) joined the Dallas Symphony Orchestra for its annual holiday concerts at the Morton H. Meyerson Symphony Center. For Holidays with the DSO, the choristers performed with the orchestra and the Dallas Symphony Chorus at the 2pm matinees on December 12, 13, 19, and 20. On the morning of December 12, they also took part in Family Holidays with the DSO, a kid-friendly, one-hour concert of holiday classics with a sing-along for all ages. Guest conductor Lawrence Loh led the concerts, which featured Dallas-native mezzo-soprano Josefina Maldonado."
+    },
+    {
+      year: 2026,
       date: "November 1, 2026",
       sortDate: "2026-11-01",
       title: "DSCC Fall Concert Opens the 2026/27 Season at the Meyerson",
